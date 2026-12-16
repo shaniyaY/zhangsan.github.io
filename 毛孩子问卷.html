@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>毛孩子MBTI · 宠物性格深度测评</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--mint:#3BB39A;--mint-d:#279079;--mint-l:#E9F7F2;--bg:#F5F8F7;--ink:#1E2B28;--sub:#6A7A76;--line:#E4ECE9;--peach:#FF9F87;--r:18px}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.65;font-size:15px}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+.page{display:none;padding:16px 18px 48px}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font-family:inherit}
+/* 顶栏 */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.logo-dot{width:30px;height:30px;border-radius:10px;background:var(--mint-l);display:grid;place-items:center;font-size:16px}
+.tag-mini{font-size:12px;color:var(--mint-d);background:var(--mint-l);padding:3px 10px;border-radius:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:600}
+.back{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+/* 按钮 */
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--mint);color:#fff;box-shadow:0 8px 18px rgba(59,179,154,.28)}
+.btn-ghost{background:#fff;color:var(--mint-d);border:1.5px solid var(--mint)}
+.btn-text{background:none;color:var(--sub);font-size:14px;padding:12px}
+.btn+.btn{margin-top:10px}
+/* 卡片 */
+.card{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:14px;border:1px solid var(--line);box-shadow:0 2px 12px rgba(30,60,50,.04)}
+.card-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-bottom:12px}
+.card-h span{width:30px;height:30px;border-radius:10px;background:var(--mint-l);display:grid;place-items:center;font-size:16px}
+.muted{color:var(--sub);font-size:13px}
+.center{text-align:center}
+/* 首页 */
+.hero{background:linear-gradient(160deg,#EAF8F3 0%,#FFFFFF 60%);border:1px solid var(--line);border-radius:24px;padding:28px 22px 18px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(59,179,154,.10)}
+.pill{display:inline-block;font-size:12px;color:var(--mint-d);background:#fff;border:1px solid #CDEBE1;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-size:30px;line-height:1.3;letter-spacing:.5px;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--mint-d);background:linear-gradient(transparent 62%,#CFF0E5 62%)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:16px}
+.hero-pets{font-size:30px;letter-spacing:8px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--mint-d)}
+.stat span{font-size:11px;color:var(--sub)}
+.sec-title{font-size:18px;margin:22px 2px 12px;display:flex;align-items:center;gap:8px}
+.sec-title:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--mint)}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.feature:last-child{grid-column:span 2;background:linear-gradient(120deg,#FFF4EF,#fff);border-color:#FFE0D5}
+.feature i{font-style:normal;font-size:22px}
+.feature b{display:block;font-size:14px;margin:4px 0 2px}
+.feature p{font-size:12px;color:var(--sub);line-height:1.5}
+.steps{counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.step b{font-size:14px}.step p{font-size:12px;color:var(--sub)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+summary{font-weight:600;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--mint-d);font-size:18px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{font-size:13px;color:var(--sub);margin-top:8px}
+.foot{font-size:11px;color:#9AA8A4;text-align:center;margin-top:26px;line-height:1.7}
+.sticky-cta{position:sticky;bottom:12px;margin-top:18px;z-index:5}
+/* 表单 */
+.input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;background:#FAFCFB;outline:none;font-family:inherit;color:var(--ink);transition:border .2s}
+.input:focus{border-color:var(--mint);background:#fff}
+.code-input{text-align:center;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin:16px 0 6px}
+.err{color:#E5604A;font-size:13px;min-height:20px;margin-bottom:8px}
+.big-emoji{font-size:44px;margin-bottom:6px}
+.field{margin-bottom:18px}
+.field>label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.field>label b{color:#E5604A}
+.field>label small{font-weight:400;color:var(--sub);font-size:12px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:8px 14px;font-size:13px;color:var(--ink);cursor:pointer;transition:.15s}
+.chip.on{border-color:var(--mint);background:var(--mint-l);color:var(--mint-d);font-weight:600}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8a9a96 50%),linear-gradient(135deg,#8a9a96 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.upload{display:flex;align-items:center;gap:14px;border:1.5px dashed #BFE3D7;border-radius:16px;padding:14px;background:#FAFDFC;cursor:pointer}
+.upload-prev{width:64px;height:64px;border-radius:16px;background:var(--mint-l);display:grid;place-items:center;font-size:26px;overflow:hidden;flex:none}
+.upload-prev img{width:100%;height:100%;object-fit:cover}
+.upload p{font-size:13px;color:var(--sub)}
+.upload b{font-size:14px;color:var(--ink);display:block}
+/* 答题 */
+.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.progress{flex:1;height:8px;border-radius:8px;background:#E3ECE9;overflow:hidden}
+.progress .bar{height:100%;background:linear-gradient(90deg,#6FD0B8,var(--mint));border-radius:8px;transition:width .3s}
+.q-num{font-size:13px;color:var(--sub);min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.q-card{background:#fff;border-radius:22px;padding:26px 20px 20px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(30,60,50,.06)}
+.q-index{display:inline-block;font-size:12px;font-weight:700;color:var(--mint-d);background:var(--mint-l);padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.q-text{font-size:19px;line-height:1.5;margin-bottom:22px;min-height:58px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px 14px;margin-bottom:12px;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.5;transition:.15s}
+.opt-key{flex:none;width:26px;height:26px;border-radius:8px;background:#F0F4F3;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--sub)}
+.opt.sel{border-color:var(--mint);background:var(--mint-l)}
+.opt.sel .opt-key{background:var(--mint);color:#fff}
+.q-tip{text-align:center;font-size:12px;color:#9AA8A4;margin-top:16px}
+/* 加载 */
+.loading{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.paw{font-size:52px;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.load-text{margin-top:18px;font-weight:600}
+.load-bar{width:200px;height:6px;border-radius:6px;background:#E3ECE9;margin-top:16px;overflow:hidden}
+.load-bar div{height:100%;width:0;background:var(--mint);border-radius:6px;animation:load 2.6s ease forwards}
+@keyframes load{to{width:100%}}
+/* 结果 */
+.sample-banner{background:#FFF6E5;color:#A86B00;border:1px solid #FFE3AE;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px;text-align:center}
+.res-hero{border-radius:24px;padding:28px 20px 24px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.res-avatar{width:108px;height:108px;border-radius:50%;margin:0 auto 12px;background:#fff;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.08);display:grid;place-items:center;font-size:52px;overflow:hidden}
+.res-avatar img{width:100%;height:100%;object-fit:cover}
+.res-sub{font-size:14px;color:rgba(30,43,40,.7)}
+.res-type{font-size:54px;font-weight:800;letter-spacing:4px;line-height:1.15;margin:2px 0}
+.res-nick{font-size:20px;font-weight:700}
+.res-group{display:inline-block;margin-top:10px;font-size:12px;background:rgba(255,255,255,.7);padding:4px 12px;border-radius:20px}
+.res-quote{margin-top:14px;font-size:14px;background:rgba(255,255,255,.55);border-radius:14px;padding:10px 14px}
+.dim{margin-bottom:16px}
+.dim:last-child{margin-bottom:0}
+.dim-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.dim-top .win{font-weight:700}
+.dim-track{height:10px;border-radius:10px;background:#EEF2F1;overflow:hidden}
+.dim-fill{height:100%;border-radius:10px}
+.dim-note{font-size:12px;color:var(--sub);margin-top:4px}
+.badge-hot{display:inline-block;font-size:11px;background:#FFEFE9;color:#E5604A;padding:1px 8px;border-radius:10px;margin-left:4px}
+.para{font-size:14px;color:#33433F}
+.adv{display:flex;gap:10px;margin-bottom:12px;font-size:14px;color:#33433F}
+.adv:last-child{margin-bottom:0}
+.adv i{flex:none;font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.rel-label{display:inline-block;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:10px;font-size:14px}
+.rel-item{font-size:14px;color:#33433F;padding:10px 12px;background:#F7FAF9;border-radius:12px;margin-bottom:8px}
+.toy-list{display:flex;flex-direction:column;gap:8px}
+.toy{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 12px;border-radius:12px;background:#F7FAF9}
+.toy b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint);color:#fff;font-size:12px;display:grid;place-items:center}
+.walk-name{font-size:18px;font-weight:800;margin-bottom:6px}
+.tip-box{margin-top:10px;font-size:13px;background:#F7FAF9;border-radius:12px;padding:10px 12px;color:var(--sub)}
+.avatar-canvas{width:100%;max-width:300px;display:block;margin:4px auto 14px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.style-switch{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+/* 弹窗 */
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:16px;max-width:400px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.modal-box img{width:100%;border-radius:12px;display:block}
+.modal-box p{font-size:13px;color:var(--sub);margin:10px 0}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(30,43,40,.88);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:120;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ========== 首页 ========== -->
+<section class="page active" id="home">
+  <div class="topbar">
+    <div class="logo"><span class="logo-dot">🐾</span><span class="brand"></span></div>
+    <span class="tag-mini">狗狗版</span>
+  </div>
+  <div class="hero">
+    <span class="pill">✨ 35题情景测评 · 约5分钟</span>
+    <h1>读懂毛孩子的<br><em>小心思</em></h1>
+    <p class="lead">基于MBTI四维模型改编的宠物性格趣味测评，从日常行为解读TA的社交、好奇、情感与作息偏好。</p>
+    <div class="hero-pets">🐶🐕🦮🐩</div>
+    <button class="btn btn-primary" id="homeCta" onclick="startFlow()">输入兑换码 · 开始测评</button>
+    <button class="btn btn-text" onclick="showSample()">先看看示例报告 →</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>35</b><span>情景题</span></div>
+    <div class="stat"><b>16</b><span>宠物人格</span></div>
+    <div class="stat"><b>7</b><span>报告模块</span></div>
+    <div class="stat"><b>5'</b><span>分钟完成</span></div>
+  </div>
+  <h2 class="sec-title">完整报告包含</h2>
+  <div class="feature-grid" id="featureGrid"></div>
+  <h2 class="sec-title">测评流程</h2>
+  <div class="steps">
+    <div class="step"><div><b>输入兑换码</b><p>小红书下单后，在订单消息中获取</p></div></div>
+    <div class="step"><div><b>填写宝贝资料卡</b><p>名字、体型、年龄，上传一张正脸照</p></div></div>
+    <div class="step"><div><b>回答35道情景题</b><p>按宝贝平时最常见的样子作答</p></div></div>
+    <div class="step"><div><b>获取专属报告与头像</b><p>可保存分享海报，晒出你家宝贝</p></div></div>
+  </div>
+  <h2 class="sec-title">常见问题</h2>
+  <details><summary>测评结果准吗？</summary><p>本测评为趣味向，参考MBTI框架，从宝贝的日常行为改编设计，适合帮你换个角度观察和理解TA，不作为科学诊断。</p></details>
+  <details><summary>猫咪可以测吗？</summary><p>当前为狗狗版，猫咪版正在制作中，敬请期待。</p></details>
+  <details><summary>兑换码可以用几次？</summary><p>兑换码在当前手机上激活后，可以反复查看报告、重新测试。换手机需要重新输入兑换码。</p></details>
+  <details><summary>上传的照片会被保存吗？</summary><p>不会。照片只在你的手机本地处理，用来生成头像，不会上传到任何服务器。</p></details>
+  <div class="sticky-cta"><button class="btn btn-primary" onclick="startFlow()">🐾 立即为宝贝测一测</button></div>
+  <p class="foot">本测评为趣味娱乐向，参考MBTI框架改编，<br>不构成动物行为学或兽医建议。<br>© <span class="brand"></span></p>
+</section>
+
+<!-- ========== 兑换码 ========== -->
+<section class="page" id="code">
+  <div class="nav"><button class="back" onclick="go('home')">‹</button><span>激活测评</span><span style="width:36px"></span></div>
+  <div class="card center">
+    <div class="big-emoji">🎟️</div>
+    <h2 style="font-size:20px">输入兑换码</h2>
+    <p class="muted">兑换码不区分大小写，可以不输入横线</p>
+    <input id="codeInput" class="input code-input" placeholder="XXXX-XXXX-XX" maxlength="20" autocomplete="off">
+    <p class="err" id="codeErr"></p>
+    <button class="btn btn-primary" onclick="verifyCode()">验证并开始</button>
+  </div>
+  <div class="card">
+    <div class="card-h"><span>💡</span>如何获取兑换码？</div>
+    <p class="para">在小红书搜索 <b class="shop"></b>，下单后，兑换码会通过订单消息发送给你。如有问题，可以私信店铺客服。</p>
+  </div>
+</section>
+
+<!-- ========== 资料卡 ========== -->
+<section class="page" id="profile">
+  <div class="nav"><button class="back" onclick="go('home')">‹</button><span>宝贝资料卡</span><span style="width:36px"></span></div>
+  <div class="card">
+    <div class="field"><label>宝贝的名字 <b>*</b></label><input id="pName" class="input" maxlength="10" placeholder="例如：豆包"></div>
+    <div class="field"><label>体型</label><div class="chips" data-key="size"></div></div>
+    <div class="field"><label>年龄</label><div class="chips" data-key="age"></div></div>
+    <div class="field"><label>主人的MBTI <small>选填，用于生成主宠相处秘籍</small></label>
+      <select id="pOwner" class="input"></select></div>
+    <div class="field"><label>头像风格</label><div class="chips" data-key="style"></div></div>
+    <div class="field" style="margin-bottom:0"><label>宝贝正脸照 <small>选填，用于生成专属头像</small></label>
+      <label class="upload" for="pPhoto">
+        <div class="upload-prev" id="photoPrev">📷</div>
+        <div><b>点击上传照片</b><p>照片只在你的手机本地处理，不会上传到服务器</p></div>
+      </label>
+      <input type="file" id="pPhoto" accept="image/*" hidden>
+    </div>
+  </div>
+  <p class="err center" id="profileErr"></p>
+  <button class="btn btn-primary" onclick="submitProfile()">开始答题 →</button>
+</section>
+
+<!-- ========== 答题 ========== -->
+<section class="page" id="quiz">
+  <div class="quiz-head">
+    <button class="back" onclick="prevQ()">‹</button>
+    <div class="progress"><div class="bar" id="qBar"></div></div>
+    <span class="q-num" id="qNum"></span>
+  </div>
+  <div class="q-card">
+    <span class="q-index" id="qIndex"></span>
+    <h3 class="q-text" id="qText"></h3>
+    <div id="qOpts"></div>
+  </div>
+  <p class="q-tip">按宝贝平时最常见的样子作答，第一反应最准哦 🐾</p>
+</section>
+
+<!-- ========== 加载 ========== -->
+<section class="page" id="loading">
+  <div class="loading">
+    <div class="paw">🐾</div>
+    <p class="load-text" id="loadText">正在分析社交能量…</p>
+    <div class="load-bar"><div></div></div>
+  </div>
+</section>
+
+<!-- ========== 结果 ========== -->
+<section class="page" id="result">
+  <div class="nav"><button class="back" onclick="go('home')">‹</button><span>性格报告</span><span style="width:36px"></span></div>
+  <div id="resultBody"></div>
+</section>
+
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <img id="modalImg" alt="分享图">
+    <p>📱 手机上长按图片即可保存到相册</p>
+    <a class="btn btn-ghost" id="dlLink" download="pet-mbti.png">下载图片</a>
+    <button class="btn btn-text" onclick="closeModal()">关闭</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   ① 配置区：上线前请修改这里
+   ===================================================== */
+const CONFIG = {
+  brand: '毛孩子性格研究所',          // 品牌名
+  shop: '@你的小红书店铺名',          // 店铺名
+  secret: 'fighting88',          // 兑换码密钥：务必改成你自己的随机字符串
+  demoCode: '关闭',                // 测试码：正式上线前改成 '' 关闭
+  hashtags: '#宠物MBTI #我家狗是i人还是e人 #测测你家毛孩子'
+};
+
+/* =====================================================
+   ② 题库：l 表示选 A 时得到的字母
+   ===================================================== */
+const QS = [
+ {q:'家里来了陌生客人，宝贝的第一反应是？',a:'冲到门口摇尾巴，恨不得挨个求摸摸 🥰',b:'躲在远处默默观察，或者干脆假装没看见 👀',d:'EI',l:'E'},
+ {q:'每天散步的路线，宝贝更喜欢？',a:'走老路线，熟悉的每根电线杆都要认真闻一遍 🪵',b:'走新路线，总想拐进没去过的小巷子 🗺️',d:'SN',l:'S'},
+ {q:'你难过偷偷掉眼泪时，宝贝会？',a:'照常干自己的事，或者趁机过来要零食 🍖',b:'马上凑过来舔你、靠着你，安安静静陪着你 🫂',d:'TF',l:'T'},
+ {q:'关于吃饭时间，宝贝是？',a:'到点准时来提醒，比闹钟还准 ⏰',b:'饿了才想起来吃，时间全看缘分 🍃',d:'JP',l:'J'},
+ {q:'你举起手机准备拍照时，宝贝会？',a:'立刻扭头或者走开，“不许拍我” 🙈',b:'自带镜头感，主动凑过来营业 📸',d:'EI',l:'I'},
+ {q:'家里第一次出现扫地机器人、气球这类新东西时，宝贝会？',a:'超级好奇，围着研究半天，还想试试“它能干嘛” 🔍',b:'先警惕一下，确认没危险后就不再理它 😐',d:'SN',l:'N'},
+ {q:'宝贝干了坏事（拆家、偷吃）被你发现时？',a:'立刻心虚，飞机耳加翻肚皮，眼神可怜巴巴 🥺',b:'理直气壮，或者一脸“不是我干的” 😎',d:'TF',l:'F'},
+ {q:'宝贝睡觉的地方是？',a:'今天沙发、明天床底、后天你的拖鞋上，哪里都能睡 🛋️',b:'有固定的专属位置，别人不能占 🛏️',d:'JP',l:'P'},
+ {q:'遛弯遇到陌生狗狗时，宝贝会？',a:'主动凑过去闻闻，邀请对方一起玩 🐕',b:'绕开走，或者紧紧贴着你的腿 🦵',d:'EI',l:'E'},
+ {q:'拿到一个新玩具时，宝贝会？',a:'先闻、再咬，能啃能嚼才有兴趣 🦴',b:'研究出各种玩法，甚至自创一套新玩法 🎪',d:'SN',l:'S'},
+ {q:'你严肃地批评宝贝时，它会？',a:'一脸无所谓，没过多久就忘了 🤷',b:'委屈巴巴，耳朵耷拉，过一会儿还要来讨好你 😢',d:'TF',l:'T'},
+ {q:'散步时，宝贝通常是？',a:'目标明确，按自己的节奏把路线走完 🚶',b:'走走停停，一片落叶就能把它带跑 🍂',d:'JP',l:'J'},
+ {q:'去宠物乐园或狗友聚会时，宝贝会？',a:'待一会儿就想回家，或者一直黏在你脚边 🏠',b:'玩疯了，到点了也拖着不肯走 🎉',d:'EI',l:'I'},
+ {q:'你准备出门的时候，宝贝什么时候开始有反应？',a:'你刚换鞋、拿钥匙，甚至只是起身，它就已经预判到了 🔮',b:'你真的拿起牵引绳，它才反应过来 🦮',d:'SN',l:'N'},
+ {q:'宝贝做指令（坐下、握手）的动力主要是？',a:'看到你开心、听到你夸它，就会特别卖力 💕',b:'看有没有零食，没零食免谈 🍪',d:'TF',l:'F'},
+ {q:'宝贝的玩具平时是什么状态？',a:'玩完扔得满地都是 🧸',b:'有固定的“收藏点”，会把玩具叼回窝里 📦',d:'JP',l:'P'},
+ {q:'一群人围着宝贝夸它可爱时，它会？',a:'越夸越嗨，表演欲爆棚 🌟',b:'有点紧张，想找机会溜走 💨',d:'EI',l:'E'},
+ {q:'宝贝的日常行为是？',a:'很好懂：饿了就吃，困了就睡，想玩就叼玩具 ✅',b:'经常有迷惑行为，比如对着墙发呆、追自己尾巴 ❓',d:'SN',l:'S'},
+ {q:'你当着宝贝的面摸别的狗狗时，它会？',a:'不太在意，继续干自己的事 😌',b:'立刻挤过来，醋意满满 🍋',d:'TF',l:'T'},
+ {q:'搬家、寄养或者作息被打乱后，宝贝会？',a:'明显不适应，好几天都不太对劲 😣',b:'很快适应，去哪儿都能过得挺好 🌈',d:'JP',l:'J'},
+ {q:'宝贝平时的“说话量”是？',a:'很安静，很少出声 🤫',b:'话痨一只，哼唧、嘟囔、汪汪停不下来 🗣️',d:'EI',l:'I'},
+ {q:'宝贝会不会盯着窗外或空气发呆？',a:'经常这样，像在想很深奥的事情 🌌',b:'很少，它的注意力基本都在吃的和眼前的东西上 🍗',d:'SN',l:'N'},
+ {q:'打针、剪指甲这种“受难时刻”，宝贝会？',a:'需要你抱着、哄着才能挺过去 🤗',b:'挺淡定，忍一忍就过去了 💪',d:'TF',l:'F'},
+ {q:'宝贝上厕所的习惯是？',a:'看心情，哪里顺眼就在哪里 🎲',b:'固定地点，非常规律 🚽',d:'JP',l:'P'},
+ {q:'你在忙工作的时候，宝贝通常会？',a:'隔一会儿就来找你，蹭蹭你或者叼玩具来 🎾',b:'自己找个角落睡觉，或者一个人玩 😴',d:'EI',l:'E'},
+ {q:'学新技能时，宝贝是？',a:'一步一步跟着练，靠反复练习和奖励慢慢学会 📚',b:'一点就通，但经常自己“改编”动作 💡',d:'SN',l:'S'},
+ {q:'和别的狗狗抢同一个玩具时，宝贝会？',a:'必须赢，护得紧紧的 🏆',b:'让给对方也行，玩得开心就好 🤝',d:'TF',l:'T'},
+ {q:'宝贝玩一样东西时，通常是？',a:'认准一件事，一玩就是很久 🎯',b:'三分钟热度，一会儿就换下一个 🔄',d:'JP',l:'J'},
+ {q:'跟你去朋友家等新环境时，宝贝会？',a:'先贴着你观察很久，确认安全才敢走动 🫣',b:'很快巡视全场，到处打招呼 🚀',d:'EI',l:'I'},
+ {q:'你把零食藏起来时，宝贝会怎么找？',a:'出奇招：推翻盒子、扒拉你的手，或者直接用眼神求助 🧩',b:'靠鼻子一路嗅过去，踏踏实实地找 👃',d:'SN',l:'N'},
+ {q:'家里其他宠物或小朋友被训时，宝贝会？',a:'显得不安，甚至凑过来“劝架” 😟',b:'事不关己，该干嘛干嘛 🙄',d:'TF',l:'F'},
+ {q:'宝贝每天有固定的“仪式感”吗？',a:'没什么套路，每天都是新的开始 ✨',b:'有，比如起床伸懒腰、蹭你、要早饭，一套流程雷打不动 📅',d:'JP',l:'P'},
+ {q:'宝贝玩累之后，怎么恢复元气？',a:'换个人或者换只狗继续玩，玩着玩着就恢复了 🔋',b:'必须回窝，自己安安静静睡一大觉 💤',d:'EI',l:'E'},
+ {q:'宝贝对食物的态度是？',a:'认准一种最爱的，换粮就挑剔 🥣',b:'什么新口味都想尝一尝 🍱',d:'SN',l:'S'},
+ {q:'宝贝想要某样东西（零食、玩具、上沙发）时，会？',a:'直接行动：自己去扒、去拿、去跳 🦘',b:'先用眼神、撒娇、可怜巴巴的表情攻势 🥹',d:'TF',l:'T'}
+];
+
+/* =====================================================
+   ③ 16型人格数据
+   ===================================================== */
+const TYPES = {
+ ESTJ:{nick:'汪星小队长',emoji:'🎖️',el:['🎖️','📣'],portrait:'TA是家里的“纪律委员”，几点吃饭、几点出门都门儿清。遛弯时会认真巡视领地，遇到不守规矩的狗狗还会出声提醒。靠谱又有责任感，是最让人省心的那类孩子。',toys:['飞盘','指令训练玩具（按铃、取物）','耐咬拔河绳'],walk:{n:'巡逻式',d:'固定时间、固定路线，路上穿插“坐下”“等待”等指令小练习，让TA有一种“在执勤”的成就感。'},quote:'我家狗比我还自律，每天准点喊我起床。'},
+ ESTP:{nick:'野性冲浪王',emoji:'🏄',el:['⚡','🏄'],portrait:'行动派运动健将，电量永远满格。想到什么就立刻去做，跑跳、追逐、扑球样样精通。TA活在当下，最需要一个能陪TA一起疯的家长。',toys:['弹力球','拔河绳','抛球器'],walk:{n:'撒欢式',d:'找安全的大草坪或封闭场地放电，陪跑、追球都可以。出门先消耗体力，回家会更乖。'},quote:'遛它不是散步，是参加铁人三项。'},
+ ESFJ:{nick:'社区团宠',emoji:'💐',el:['💐','💛'],portrait:'暖心交际花，全小区的人和狗都认识TA。TA喜欢被需要，也会照顾大家的情绪，谁不开心，TA第一个凑上去。家里有TA，永远热热闹闹。',toys:['和主人一起玩的拔河毛绒','互动喂食玩具','毛绒玩偶'],walk:{n:'社交式',d:'约固定的狗友一起遛，走熟悉的路线，路上多留点时间让TA打招呼。'},quote:'小区里认识它的人，比认识我的还多。'},
+ ESFP:{nick:'派对小太阳',emoji:'🎉',el:['🎉','🕶️'],portrait:'天生的表演家，哪里热闹去哪里。镜头一对准就开始营业，一点小事都能开心半天。TA的快乐很简单，也很有感染力。',toys:['发声玩具','尖叫鸡','彩色毛绒球'],walk:{n:'逛街式',d:'去宠物友好商圈、市集或草地派对，新鲜的人和声音就是TA最好的“零食”。'},quote:'我家狗的人生信条：有热闹不凑是傻狗。'},
+ ENTJ:{nick:'霸道总裁汪',emoji:'👑',el:['👑','💼'],portrait:'目标感超强的小领袖，家里谁说了算，TA心里早有答案。聪明、有主见，学东西快，但不爱被命令。给TA一点挑战，TA会还你惊喜。',toys:['高难度益智玩具','敏捷训练套装','寻物玩具'],walk:{n:'挑战式',d:'敏捷训练、徒步爬山、探索新地形，给TA一个“要完成的任务”。'},quote:'在这个家，我只是它的执行助理。'},
+ ENTP:{nick:'拆家发明家',emoji:'💡',el:['💡','🔧'],portrait:'鬼点子大王，好奇心旺盛到让人头疼。纸箱、抽屉、拉链，没有TA打不开的。TA不是在捣乱，是在“做实验”。',toys:['漏食球','可拆解藏食盒','纸箱寻宝'],walk:{n:'探险式',d:'每次换一条新路线，加入找零食、绕障碍等小游戏，满足TA的探索欲。'},quote:'家里的每一个纸箱，都是它的科研项目。'},
+ ENFJ:{nick:'治愈系班长',emoji:'😇',el:['😇','🌟'],portrait:'天生的照顾者，会留意每个人、每只狗的情绪。新来的狗狗害羞，TA会主动去陪；你累了，TA会安静地靠着你。被TA爱着的人都很幸福。',toys:['双人互动玩具','拔河绳','安抚毛绒'],walk:{n:'陪伴式',d:'和熟悉的狗友慢慢遛，也可以带新朋友一起走。多和TA说说话，TA会觉得这是“我们的时间”。'},quote:'它是全公园最会照顾新狗的班长。'},
+ ENFP:{nick:'快乐小狗本狗',emoji:'🌈',el:['🌈','⭐'],portrait:'全世界最真诚的小太阳。对每片树叶都好奇，对每个路人都热情。TA的快乐有感染力，心也很软——你一皱眉，TA就开始担心。',toys:['嗅闻垫','发声毛绒玩具','寻宝玩具'],walk:{n:'自由探索式',d:'用长牵引绳，让TA想闻就闻。每周去一个新地方，允许TA和友好的狗狗打招呼。'},quote:'我家狗是ENFP，难怪它比我还社牛。'},
+ ISTJ:{nick:'退休老干部',emoji:'🧓',el:['👓','🍵'],portrait:'规律可靠的小大人，作息比人类还稳定。几点吃饭、走哪条路、睡哪个窝，都有自己的一套章程。不吵不闹，但对家的守护从不缺席。',toys:['耐咬磨牙棒','固定款最爱玩具','慢食碗'],walk:{n:'打卡式',d:'固定时间、固定路线，按部就班。想换路线时，先在熟悉的路线上多加一小段。'},quote:'每天准点遛弯，比小区大爷还准时。'},
+ ISTP:{nick:'酷盖独行侠',emoji:'🕶️',el:['🕶️','🧥'],portrait:'独立高冷，自己能玩一整天。不爱黏人，也不需要太多关注，但动手能力一流。TA的爱很安静：待在你附近，就是TA的表达。',toys:['耐咬玩具','自嗨球','啃咬骨头'],walk:{n:'独行式',d:'选人少的小路，给TA长绳和空间。不用一直互动，陪着就好。'},quote:'它不黏我，但我去哪它都在附近。'},
+ ISFJ:{nick:'贴心小棉袄',emoji:'🧸',el:['🧸','🧣'],portrait:'温顺的守护者，永远待在离你最近的地方。记得你几点回家，记得你喜欢坐哪儿。TA不爱抢风头，却把所有的爱都给了你。',toys:['带主人气味的安抚毛绒','小号拔河绳','嗅闻玩具'],walk:{n:'慢遛式',d:'在熟悉的小区慢慢走，节奏轻松。遇到陌生大狗时，让TA待在你身边。'},quote:'它是我回家后的第一个拥抱。'},
+ ISFP:{nick:'文艺小画家',emoji:'🎨',el:['🎨','🌼'],portrait:'敏感又自在，活在自己的小世界里。一朵花、一阵风都能吸引TA很久。TA不喜欢被催促，但只要你给足时间，TA会慢慢向你打开。',toys:['柔软毛绒','嗅闻玩具','不同材质的咀嚼玩具'],walk:{n:'闻花式',d:'去公园草地，以嗅闻为主。走多远不重要，闻得开心最重要。'},quote:'别的狗在散步，我家狗在采风。'},
+ INTJ:{nick:'高冷军师',emoji:'♟️',el:['♟️','🎩'],portrait:'默默观察的战略家，一切尽在掌握。TA不轻易表态，但心里有数，学东西又快又准。看起来高冷，其实只对认定的人展露温柔。',toys:['高阶益智玩具','寻宝玩具','多层漏食器'],walk:{n:'策略式',d:'避开人多的时段，加入找零食、记路线等小任务，让TA的脑子也动起来。'},quote:'它看我的眼神，像在评估我的方案。'},
+ INTP:{nick:'发呆哲学家',emoji:'🌀',el:['💭','🔭'],portrait:'经常神游，像在思考狗生的意义。对奇怪的声音和光影有无穷的好奇，偶尔有些让人看不懂的迷惑行为。TA的世界，比你想象的更丰富。',toys:['益智漏食玩具','嗅闻垫','不规则弹跳球'],walk:{n:'随心式',d:'不赶路，不定目标。TA在哪儿停就在哪儿停，给TA留出“研究”的时间。'},quote:'它对着墙发呆的时候，可能在思考宇宙。'},
+ INFJ:{nick:'读心小天使',emoji:'🌙',el:['🌙','✨'],portrait:'敏感又温柔，总能第一时间察觉你的情绪。TA不吵不闹，却会在你最需要的时候出现在你身边。TA的心事很多，需要一个安静、稳定的家。',toys:['安抚玩具','嗅闻垫','柔软毛绒'],walk:{n:'静谧式',d:'选清晨或夜晚等安静时段，走熟悉、人少的路线，边走边和TA说说话。'},quote:'我还没开口，它就知道我今天不开心。'},
+ INFP:{nick:'玻璃心小诗人',emoji:'☁️',el:['☁️','🌼'],portrait:'内心戏丰富的温柔小可爱。一句重话会让TA难过很久，一个拥抱又能让TA重新亮起来。TA用自己的方式爱着这个世界，也爱着你。',toys:['专属陪睡毛绒','嗅闻玩具','柔软拔河绳'],walk:{n:'治愈式',d:'选自然步道，不催促、不比较，按TA的节奏走。遇到让TA害怕的东西，先停下来安抚。'},quote:'凶它一句，它能委屈一整个下午。'}
+};
+
+const THEME = {
+ NT:{name:'🧠 聪明谋略派',c1:'#CCD5FF',c2:'#E2D3FF',acc:'#5B5FD9'},
+ NF:{name:'💗 情感治愈派',c1:'#FFD6E6',c2:'#E6D8FF',acc:'#C2549A'},
+ SJ:{name:'🏡 靠谱守护派',c1:'#FFEBBE',c2:'#FFD6AD',acc:'#C97F12'},
+ SP:{name:'🎈 自在冒险派',c1:'#FFDDBF',c2:'#CDF1DC',acc:'#E0703A'}
+};
+const groupOf = t => t[1]==='N' ? 'N'+t[2] : 'S'+t[3];
+
+const DIMS = [
+ {k:'EI',name:'社交能量',x:'社交小太阳',y:'慢热小宅宅'},
+ {k:'SN',name:'认知方式',x:'务实吃货派',y:'好奇脑洞派'},
+ {k:'TF',name:'情感模式',x:'酷酷目标派',y:'黏人共情派'},
+ {k:'JP',name:'生活节奏',x:'规律小管家',y:'随性小浪子'}
+];
+
+const ADVICE = {
+ E:'社交需求高，长时间独处容易无聊拆家。建议每周安排1–2次社交活动，出门上班时留下益智玩具。',
+ I:'社交电量有限，不要强迫TA和陌生狗、陌生人互动。在家里给TA留一个专属的“安全角落”。',
+ S:'用具体、一致的口令和奖励训练，效果最好。对TA来说，零食奖励比口头夸奖更管用。',
+ N:'容易无聊，需要脑力刺激。建议每周轮换玩具，多玩嗅闻、寻宝类游戏。',
+ T:'独立有主见。训练时奖励要明确、及时，少说教，多立规则。',
+ F:'情绪敏感，切忌打骂和冷暴力。多拥抱、多夸奖，你的情绪会直接影响TA。',
+ J:'依赖规律，饮食和散步尽量定时。搬家、寄养前要提前适应，循序渐进。',
+ P:'适应力强，但规矩不太容易立住。训练要短时、多次、有趣，保持新鲜感。'
+};
+const AGE_TIP = {
+ '幼年':'🍼 幼年期是社会化的关键阶段，多带TA接触不同的人、声音和环境。每次时间短一点，体验好一点。',
+ '成年':'💪 成年期精力稳定，保持规律运动和脑力游戏，是预防行为问题的好办法。',
+ '老年':'🌿 老年宝贝步子慢下来也没关系，可以缩短散步时间、多玩嗅闻游戏，并定期体检。'
+};
+const SIZE_TIP = {
+ '小型':'小型犬参考：每天2次，每次约20–30分钟。注意避开大狗和高温路面。',
+ '中型':'中型犬参考：每天2次，每次约30–45分钟，可以加入一些小游戏。',
+ '大型':'大型犬参考：每天2次，每次约45–60分钟，可以适当奔跑。幼犬阶段避免剧烈跳跃。'
+};
+const REL_DIFF = {
+ 'IE':'社恐家长养了只社牛宝贝，TA在帮你打开社交圈。可以约一位外向的朋友一起遛：你负责陪伴，TA负责社交。',
+ 'EI':'你热爱热闹，TA却需要独处充电。聚会不必每次都带上TA，给TA留一个安静的角落，TA会更爱你。',
+ 'NS':'你脑洞很大，TA只想吃饭。简单、直接、一致的爱，TA最懂。',
+ 'SN':'你务实靠谱，TA却总有新点子。偶尔陪TA玩点“没用但有趣”的游戏，TA会特别开心。',
+ 'TF':'TA在意的是你的语气，不只是你的指令。试着多夸TA两句，效果会翻倍。',
+ 'FT':'你很容易心软，TA却很有主见。规则要温柔但坚定，说到做到，TA会更信服你。',
+ 'JP':'你的计划表总被TA打乱。每天给TA留10分钟“自由时间”，你们都会更轻松。',
+ 'PJ':'你随性自在，TA却需要规律。固定吃饭和散步的时间，就是给TA最大的安全感。'
+};
+const REL_SAME = {
+ E:'你们都是社交能量满格的类型，周末一起去热闹的地方充电吧。',
+ I:'你们都享受安静，一起窝在沙发上就是最好的约会。',
+ S:'你们都很务实，好吃、好玩、好睡就是幸福。',
+ N:'你们都爱新鲜事物，一起探索新地方会让感情升温。',
+ T:'你们都有主见，相处起来干脆利落，不黏糊。',
+ F:'你们都很重感情，彼此的情绪就是最好的晴雨表。',
+ J:'你们都爱规律，固定的作息就是你们的默契。',
+ P:'你们都随性自在，说走就走的小旅行很适合你们。'
+};
+const REL_LABEL = [
+ {min:4,t:'💞 灵魂双胞胎',d:'你们连发呆的姿势都一样，TA就是另一个你。'},
+ {min:3,t:'💕 默契搭档',d:'大部分时候你们心意相通，只在一个小地方需要多点理解。'},
+ {min:2,t:'🤝 互补伙伴',d:'你们是彼此缺失的那块拼图，一半相似，一半互补。'},
+ {min:0,t:'⚡ 欢喜冤家',d:'你们几乎是两个世界的生物。TA在教你看见世界的另一面。'}
+];
+const ALL_TYPES = Object.keys(TYPES);
+const OPTS = {
+ size:[{v:'小型',l:'🐕 小型'},{v:'中型',l:'🐕‍🦺 中型'},{v:'大型',l:'🦮 大型'}],
+ age:[{v:'幼年',l:'幼年 <1岁'},{v:'成年',l:'成年 1–7岁'},{v:'老年',l:'老年 7岁+'}],
+ style:[{v:'circle',l:'⭕ 清新圆框'},{v:'polaroid',l:'📷 拍立得'},{v:'badge',l:'🏅 性格徽章'}]
+};
+const FEATURES = [
+ ['🧬','MBTI人格','16型宠物人格 + 四维倾向强度'],
+ ['🐶','宠物画像','读懂TA的性格底色'],
+ ['📖','专属养育建议','结合性格与年龄定制'],
+ ['💞','主宠相处秘籍','你和TA的MBTI契合解读'],
+ ['🧸','最适合的玩具','按性格精选玩法'],
+ ['🦮','最适合的遛狗方式','结合性格与体型定制'],
+ ['🖼️','专属头像 + 分享海报','上传宝贝照片，生成性格专属头像和精美海报，一键保存，晒图必备']
+];
+
+/* =====================================================
+   ④ 兑换码校验（前端版）
+   ===================================================== */
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function checkChars(body){const h=hashStr(body+CONFIG.secret);return ALPHA[h%32]+ALPHA[(h>>>5)%32]}
+function normCode(raw){return (raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function isValidCode(raw){
+  const c=normCode(raw);
+  if(CONFIG.demoCode && c===CONFIG.demoCode) return true;
+  if(c.length!==10) return false;
+  const body=c.slice(0,8);
+  if(![...body].every(ch=>ALPHA.includes(ch))) return false;
+  return c.slice(8)===checkChars(body);
+}
+// 卖家工具：在电脑浏览器控制台输入 genCodes(100) 批量生成兑换码
+window.genCodes=function(n=20){
+  const out=[];
+  for(let k=0;k<n;k++){let b='';for(let i=0;i<8;i++)b+=ALPHA[Math.floor(Math.random()*32)];const c=b+checkChars(b);out.push(c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8))}
+  console.log(out.join('\n'));return out;
+};
+
+/* =====================================================
+   ⑤ 状态管理
+   ===================================================== */
+const KEY='petmbti_v1';
+const S={unlocked:false,code:'',profile:{name:'',size:'中型',age:'成年',owner:'',style:'circle'},answers:Array(35).fill(null),idx:0,result:null,photo:null};
+function save(){
+  const {photo,...rest}=S;
+  try{localStorage.setItem(KEY,JSON.stringify(rest))}catch(e){}
+  try{photo?localStorage.setItem(KEY+'_p',photo):localStorage.removeItem(KEY+'_p')}catch(e){}
+}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)Object.assign(S,d,{profile:Object.assign(S.profile,d.profile||{})})}catch(e){}
+  try{S.photo=localStorage.getItem(KEY+'_p')}catch(e){}
+}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800)}
+
+/* =====================================================
+   ⑥ 页面切换与流程
+   ===================================================== */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  window.scrollTo(0,0);
+  if(id==='home') updateHomeCta();
+  if(id==='quiz') renderQ();
+  if(id==='profile') fillProfile();
+}
+function updateHomeCta(){
+  const b=document.getElementById('homeCta');
+  b.textContent=!S.unlocked?'输入兑换码 · 开始测评':S.result?'查看我家宝贝的报告':S.answers.some(a=>a)?'继续答题':'开始测评';
+}
+function startFlow(){
+  if(!S.unlocked) return go('code');
+  if(S.result) return showResult();
+  if(S.profile.name && S.answers.some(a=>a)) return go('quiz');
+  go('profile');
+}
+function verifyCode(){
+  const v=document.getElementById('codeInput').value,err=document.getElementById('codeErr');
+  if(!normCode(v)){err.textContent='请输入兑换码';return}
+  if(!isValidCode(v)){err.textContent='兑换码无效，请检查后重新输入';return}
+  err.textContent='';S.unlocked=true;S.code=normCode(v);save();toast('✅ 激活成功');go('profile');
+}
+
+/* 资料卡 */
+function initChips(){
+  document.querySelectorAll('.chips').forEach(el=>{
+    const key=el.dataset.key;
+    el.innerHTML=OPTS[key].map(o=>`<button type="button" class="chip" data-v="${o.v}">${o.l}</button>`).join('');
+    el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.profile[key]=b.dataset.v;syncChips();save()};
+  });
+  const sel=document.getElementById('pOwner');
+  sel.innerHTML='<option value="">不知道 / 暂不填写</option>'+ALL_TYPES.map(t=>`<option value="${t}">${t}</option>`).join('');
+  sel.onchange=()=>{S.profile.owner=sel.value;save()};
+  document.getElementById('pName').oninput=e=>{S.profile.name=e.target.value.trim();save()};
+  document.getElementById('pPhoto').onchange=onPhoto;
+}
+function syncChips(){
+  document.querySelectorAll('.chips').forEach(el=>{
+    el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===S.profile[el.dataset.key]));
+  });
+}
+function fillProfile(){
+  document.getElementById('pName').value=S.profile.name||'';
+  document.getElementById('pOwner').value=S.profile.owner||'';
+  syncChips();
+  const pv=document.getElementById('photoPrev');
+  pv.innerHTML=S.photo?`<img src="${S.photo}">`:'📷';
+}
+function onPhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{
+      const img=await loadImg(r.result);
+      const m=720,s=Math.min(1,m/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      S.photo=c.toDataURL('image/jpeg',.85);save();fillProfile();toast('📷 照片已添加');
+    }catch(err){toast('照片读取失败，请换一张试试')}
+  };
+  r.readAsDataURL(f);
+}
+function submitProfile(){
+  const err=document.getElementById('profileErr');
+  S.profile.name=document.getElementById('pName').value.trim();
+  if(!S.profile.name){err.textContent='请填写宝贝的名字';return}
+  err.textContent='';save();go('quiz');
+}
+
+/* 答题 */
+let lock=false;
+function renderQ(){
+  const i=S.idx,q=QS[i];
+  document.getElementById('qBar').style.width=((i)/35*100)+'%';
+  document.getElementById('qNum').textContent=`${i+1} / 35`;
+  document.getElementById('qIndex').textContent=`第 ${i+1} 题`;
+  document.getElementById('qText').textContent=q.q.replace(/宝贝/g,S.profile.name||'宝贝');
+  document.getElementById('qOpts').innerHTML=['a','b'].map(k=>
+    `<button class="opt ${S.answers[i]===k?'sel':''}" onclick="pick('${k}')"><span class="opt-key">${k.toUpperCase()}</span><span>${esc(q[k])}</span></button>`).join('');
+}
+function pick(k){
+  if(lock)return;lock=true;
+  S.answers[S.idx]=k;save();renderQ();
+  setTimeout(()=>{
+    lock=false;
+    const next=S.answers.findIndex(a=>!a);
+    if(S.idx<34){S.idx++;save();renderQ()}
+    else if(next>=0){S.idx=next;save();renderQ();toast('还有题目没答哦')}
+    else finish();
+  },260);
+}
+function prevQ(){if(S.idx>0){S.idx--;save();renderQ()}else go('profile')}
+
+/* 计分 */
+function compute(ans){
+  const c={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  QS.forEach((q,i)=>{const a=ans[i];if(!a)return;const [x,y]=q.d.split('');const other=q.l===x?y:x;c[a==='a'?q.l:other]++});
+  let type='';const pct={};
+  DIMS.forEach(dm=>{
+    const [x,y]=dm.k.split('');
+    let w=c[x]>c[y]?x:c[y]>c[x]?y:(ans[19]==='a'?'J':'P'); // J/P 4:4 时以第20题为准
+    type+=w;const tot=c[x]+c[y]||1;pct[x]=Math.round(c[x]/tot*100);pct[y]=100-pct[x];
+  });
+  return {type,pct};
+}
+function finish(){
+  go('loading');
+  const msgs=['正在分析社交能量…','正在解读好奇心指数…','正在感受TA的小情绪…','正在匹配宠物人格…','正在绘制专属头像…'];
+  let k=0;const el=document.getElementById('loadText');el.textContent=msgs[0];
+  const timer=setInterval(()=>{k++;if(k<msgs.length)el.textContent=msgs[k]},520);
+  setTimeout(()=>{clearInterval(timer);S.result=compute(S.answers);save();showResult()},2700);
+}
+
+/* =====================================================
+   ⑦ 结果页
+   ===================================================== */
+let CUR=null,IS_SAMPLE=false;
+function showResult(){
+  CUR={type:S.result.type,pct:S.result.pct,profile:S.profile,photo:S.photo};IS_SAMPLE=false;
+  renderResult();go('result');
+}
+function showSample(){
+  CUR={type:'ENFP',pct:{E:78,I:22,S:33,N:67,T:11,F:89,J:38,P:62},profile:{name:'豆包',size:'小型',age:'成年',owner:'INTJ',style:'circle'},photo:null};
+  IS_SAMPLE=true;renderResult();go('result');
+}
+function intensity(p){return p>80?'<span class="badge-hot">🔥 纯度爆表</span>':p>65?'明显倾向':'轻微倾向，偶尔也会有另一面哦'}
+function renderResult(){
+  const d=CUR,t=TYPES[d.type],th=THEME[groupOf(d.type)],p=d.profile,name=esc(p.name||'宝贝');
+  const tx=s=>s.replace(/TA/g,name);
+  let h='';
+  if(IS_SAMPLE) h+=`<div class="sample-banner">📋 这是示例报告，宝贝名字和数据均为演示</div>`;
+  h+=`<div class="res-hero" style="background:linear-gradient(135deg,${th.c1},${th.c2})">
+    <div class="res-avatar">${d.photo?`<img src="${d.photo}">`:'🐶'}</div>
+    <p class="res-sub">${name} 的宠物人格是</p>
+    <div class="res-type" style="color:${th.acc}">${d.type}</div>
+    <div class="res-nick">${t.emoji} ${t.nick}</div>
+    <span class="res-group">${th.name}</span>
+    <div class="res-quote">“${t.quote}”</div></div>`;
+
+  // 四维
+  h+=`<div class="card"><div class="card-h"><span>📊</span>性格四维分析</div>`+DIMS.map(dm=>{
+    const [x,y]=dm.k.split('');const w=d.type.includes(x)?x:y;
+    return `<div class="dim"><div class="dim-top"><span class="${w===x?'win':''}">${x} ${dm.x} ${d.pct[x]}%</span><span class="${w===y?'win':''}">${d.pct[y]}% ${dm.y} ${y}</span></div>
+      <div class="dim-track"><div class="dim-fill" style="width:${d.pct[x]}%;background:${th.acc};opacity:${w===x?1:.45}"></div></div>
+      <div class="dim-note">${dm.name}：${w===x?dm.x:dm.y} · ${intensity(d.pct[w])}</div></div>`}).join('')+`</div>`;
+
+  // 画像
+  h+=`<div class="card"><div class="card-h"><span>🐶</span>宠物画像</div><p class="para">${tx(t.portrait)}</p></div>`;
+
+  // 养育建议
+  const colors=[th.acc,'#3BB39A','#F08A6C','#7C8CF0'];
+  h+=`<div class="card"><div class="card-h"><span>📖</span>专属养育建议</div>`+
+    d.type.split('').map((L,i)=>`<div class="adv"><i style="background:${colors[i]}">${L}</i><div>${tx(ADVICE[L])}</div></div>`).join('')+
+    `<div class="tip-box">${tx(AGE_TIP[p.age]||AGE_TIP['成年'])}</div>
+    <p class="muted" style="margin-top:10px">若${name}出现持续的焦虑、攻击等行为，建议咨询兽医或专业训犬师。</p></div>`;
+
+  // 主宠秘籍
+  h+=`<div class="card"><div class="card-h"><span>💞</span>主宠相处秘籍</div>`;
+  if(p.owner && TYPES[p.owner]){
+    const o=p.owner;let same=0;const items=[];
+    for(let i=0;i<4;i++){if(o[i]===d.type[i]){same++;items.push('✨ '+REL_SAME[o[i]])}else items.unshift('💡 '+tx(REL_DIFF[o[i]+d.type[i]]))}
+    const lab=REL_LABEL.find(r=>same>=r.min);
+    h+=`<span class="rel-label" style="background:${th.c1};color:${th.acc}">${lab.t}</span>
+      <p class="para" style="margin-bottom:10px">主人 <b>${o}</b> × ${name} <b>${d.type}</b>：${tx(lab.d)}</p>`+
+      items.map(s=>`<div class="rel-item">${s}</div>`).join('');
+  }else{
+    h+=`<p class="para" style="margin-bottom:10px">选择你的MBTI，解锁你和${name}的相处秘籍 👇</p>
+      <select class="input" onchange="setOwner(this.value)"><option value="">选择我的MBTI</option>${ALL_TYPES.map(x=>`<option>${x}</option>`).join('')}</select>`;
+  }
+  h+=`</div>`;
+
+  // 玩具
+  h+=`<div class="card"><div class="card-h"><span>🧸</span>最适合的玩具</div><div class="toy-list">`+
+    t.toys.map((x,i)=>`<div class="toy"><b>${i+1}</b>${x}</div>`).join('')+`</div></div>`;
+
+  // 遛狗
+  h+=`<div class="card"><div class="card-h"><span>🦮</span>最适合的遛狗方式</div>
+    <div class="walk-name" style="color:${th.acc}">${t.walk.n}</div><p class="para">${tx(t.walk.d)}</p>
+    <div class="tip-box">📏 ${SIZE_TIP[p.size]||SIZE_TIP['中型']}（具体以宝贝的健康状况为准）</div></div>`;
+
+  // 头像
+  h+=`<div class="card center"><div class="card-h"><span>🖼️</span>专属头像</div>
+    <img id="avatarImg" class="avatar-canvas" alt="专属头像">
+    <div class="style-switch">${OPTS.style.map(o=>`<button class="chip ${p.style===o.v?'on':''}" onclick="setStyle('${o.v}')">${o.l}</button>`).join('')}</div>
+    ${d.photo?'':`<p class="muted" style="margin-bottom:12px">${IS_SAMPLE?'上传照片后，头像中会显示你家宝贝':'在资料卡上传宝贝照片，头像会更专属哦'}</p>`}
+    <button class="btn btn-ghost" onclick="saveAvatar()">保存头像</button></div>`;
+
+  // 操作
+  h+=`<button class="btn btn-primary" onclick="savePoster()">📮 生成分享海报</button>
+    <button class="btn btn-ghost" onclick="copyShare()">📋 复制小红书分享文案</button>`;
+  h+=IS_SAMPLE?`<button class="btn btn-primary" style="margin-top:10px" onclick="startFlow()">🐾 测测我家宝贝</button>`
+    :`<button class="btn btn-text" onclick="retest()">重新测试</button>`;
+  h+=`<p class="foot">本测评为趣味娱乐向，参考MBTI框架改编，<br>不构成动物行为学或兽医建议。</p>`;
+  document.getElementById('resultBody').innerHTML=h;
+  refreshAvatar();
+}
+function setOwner(v){if(!v)return;CUR.profile.owner=v;if(!IS_SAMPLE){S.profile.owner=v;save()}renderResult()}
+function setStyle(v){CUR.profile.style=v;if(!IS_SAMPLE){S.profile.style=v;save()}
+  document.querySelectorAll('.style-switch .chip').forEach((c,i)=>c.classList.toggle('on',OPTS.style[i].v===v));refreshAvatar()}
+async function refreshAvatar(){const c=await drawAvatar(720,CUR);const img=document.getElementById('avatarImg');if(img)img.src=c.toDataURL('image/png')}
+function retest(){
+  if(!confirm('确定要重新测试吗？当前报告会被覆盖。'))return;
+  S.answers=Array(35).fill(null);S.idx=0;S.result=null;save();go('profile');
+}
+function copyShare(){
+  const t=TYPES[CUR.type];
+  const txt=`我家${CUR.profile.name||'宝贝'}的宠物人格是 ${CUR.type}「${t.nick}」${t.emoji}\n${t.quote}\n${CONFIG.hashtags}`;
+  const done=()=>toast('✅ 文案已复制，去小红书粘贴吧');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done))}else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb()}catch(e){toast('复制失败，请手动复制')}document.body.removeChild(ta)}
+
+/* =====================================================
+   ⑧ Canvas 绘图：头像与海报
+   ===================================================== */
+const FONT='"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+const EMOJI='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function cover(x,img,X,Y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s;x.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,X,Y,w,h)}
+
+async function drawAvatar(Z,d){
+  const c=document.createElement('canvas');c.width=c.height=Z;const x=c.getContext('2d');
+  const t=TYPES[d.type],th=THEME[groupOf(d.type)],st=d.profile.style||'circle';
+  const g=x.createLinearGradient(0,0,Z,Z);g.addColorStop(0,th.c1);g.addColorStop(1,th.c2);x.fillStyle=g;x.fillRect(0,0,Z,Z);
+  x.fillStyle='rgba(255,255,255,.35)';
+  [[.1,.2,.15],[.92,.1,.1],[.9,.72,.17],[.06,.78,.08]].forEach(([a,b,r])=>{x.beginPath();x.arc(a*Z,b*Z,r*Z,0,Math.PI*2);x.fill()});
+  const img=d.photo?await loadImg(d.photo).catch(()=>null):null;
+  const cx=Z/2,cy=Z*.44;
+  const photo=(X,Y,w,h)=>{
+    if(img){cover(x,img,X,Y,w,h);return}
+    x.fillStyle='#F6FAF8';x.fillRect(X,Y,w,h);
+    x.font=`${w*.5}px ${EMOJI}`;x.textAlign='center';x.textBaseline='middle';x.fillText('🐶',X+w/2,Y+h/2+w*.03);
+  };
+  x.textAlign='center';x.textBaseline='middle';
+  if(st==='polaroid'){
+    const w=Z*.6,h=Z*.68,pw=w*.86,top=-h/2+w*.07;
+    x.save();x.translate(cx,cy+Z*.01);x.rotate(-.06);
+    x.shadowColor='rgba(0,0,0,.16)';x.shadowBlur=Z*.035;x.shadowOffsetY=Z*.012;x.fillStyle='#fff';x.fillRect(-w/2,-h/2,w,h);
+    x.shadowColor='transparent';photo(-pw/2,top,pw,pw);
+    x.fillStyle='#4A4A4A';x.font=`600 ${Z*.042}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';
+    x.fillText(d.profile.name||'',0,(top+pw+h/2)/2);x.restore();
+  }else{
+    const R=Z*.29;
+    if(st==='badge'){
+      const Rb=R+Z*.055,n=22,br=Z*.032;x.fillStyle='#fff';
+      x.save();x.shadowColor='rgba(0,0,0,.12)';x.shadowBlur=Z*.03;
+      x.beginPath();x.arc(cx,cy,Rb,0,Math.PI*2);x.fill();
+      for(let i=0;i<n;i++){const a=i/n*Math.PI*2;x.beginPath();x.arc(cx+Math.cos(a)*Rb,cy+Math.sin(a)*Rb,br,0,Math.PI*2);x.fill()}
+      x.restore();
+      x.strokeStyle=th.acc;x.lineWidth=Z*.008;x.setLineDash([Z*.015,Z*.012]);x.beginPath();x.arc(cx,cy,R+Z*.022,0,Math.PI*2);x.stroke();x.setLineDash([]);
+    }else{
+      x.save();x.shadowColor='rgba(0,0,0,.12)';x.shadowBlur=Z*.03;x.fillStyle='#fff';
+      x.beginPath();x.arc(cx,cy,R+Z*.022,0,Math.PI*2);x.fill();x.restore();
+    }
+    x.save();x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.clip();photo(cx-R,cy-R,R*2,R*2);x.restore();
+  }
+  // 人格元素
+  x.font=`${Z*.12}px ${EMOJI}`;x.textAlign='center';x.textBaseline='middle';
+  x.save();x.translate(Z*.15,Z*.14);x.rotate(-.25);x.fillText(t.el[0],0,0);x.restore();
+  x.save();x.translate(Z*.85,Z*.16);x.rotate(.2);x.fillText(t.el[1],0,0);x.restore();
+  // 底部标签
+  const label=`${d.type} · ${t.nick}`;x.font=`700 ${Z*.05}px ${FONT}`;
+  const lw=x.measureText(label).width+Z*.1,ly=Z*.835,lh=Z*.1;
+  x.fillStyle='rgba(255,255,255,.93)';rr(x,(Z-lw)/2,ly,lw,lh,lh/2);x.fill();
+  x.fillStyle=th.acc;x.fillText(label,Z/2,ly+lh/2+Z*.003);
+  return c;
+}
+
+function wrap(x,text,maxW){const lines=[];let cur='';for(const ch of text){if(x.measureText(cur+ch).width>maxW){lines.push(cur);cur=ch}else cur+=ch}if(cur)lines.push(cur);return lines}
+
+async function makePoster(d){
+  const W=1080,H=1680,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const t=TYPES[d.type],th=THEME[groupOf(d.type)];
+  x.fillStyle='#F5F8F7';x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,920);g.addColorStop(0,th.c1);g.addColorStop(1,th.c2);x.fillStyle=g;x.fillRect(0,0,W,920);
+  x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle='rgba(30,43,40,.7)';x.font=`600 34px ${FONT}`;x.fillText(`🐾 ${CONFIG.brand} · 宠物MBTI`,W/2,78);
+  const av=await drawAvatar(560,d);
+  x.save();x.shadowColor='rgba(0,0,0,.12)';x.shadowBlur=30;x.shadowOffsetY=10;rr(x,260,130,560,560,48);x.fillStyle='#fff';x.fill();x.restore();
+  x.save();rr(x,260,130,560,560,48);x.clip();x.drawImage(av,260,130);x.restore();
+  // 信息卡
+  x.save();x.shadowColor='rgba(30,60,50,.10)';x.shadowBlur=40;x.shadowOffsetY=10;x.fillStyle='#fff';rr(x,60,730,960,850,44);x.fill();x.restore();
+  x.fillStyle='#6A7A76';x.font=`500 36px ${FONT}`;x.fillText(`${d.profile.name||'宝贝'} 的宠物人格是`,W/2,800);
+  x.fillStyle=th.acc;x.font=`800 150px ${FONT}`;x.fillText(d.type,W/2,905);
+  x.fillStyle='#1E2B28';x.font=`700 52px ${FONT}`;x.fillText(`${t.emoji} ${t.nick}`,W/2,1005);
+  let y=1080;
+  DIMS.forEach(dm=>{
+    const [a,b]=dm.k.split(''),w=d.type.includes(a)?a:b,pv=d.pct[w];
+    x.textAlign='left';x.fillStyle='#33433F';x.font=`600 32px ${FONT}`;x.fillText(`${dm.name} · ${w===a?dm.x:dm.y}`,120,y);
+    x.textAlign='right';x.fillStyle=th.acc;x.font=`700 32px ${FONT}`;x.fillText(`${w} ${pv}%`,960,y);
+    x.fillStyle='#EEF2F1';rr(x,120,y+30,840,16,8);x.fill();
+    x.fillStyle=th.acc;rr(x,120,y+30,Math.max(16,840*pv/100),16,8);x.fill();
+    y+=84;
+  });
+  // 金句
+  x.fillStyle='#F5F8F7';rr(x,110,1420,860,130,24);x.fill();
+  x.fillStyle='#33433F';x.font=`500 34px ${FONT}`;x.textAlign='center';
+  const lines=wrap(x,`“${t.quote}”`,780).slice(0,2);
+  lines.forEach((l,i)=>x.fillText(l,W/2,1485+(i-(lines.length-1)/2)*46));
+  x.fillStyle='#8A9A96';x.font=`500 30px ${FONT}`;x.fillText(`测测你家毛孩子是什么人格 · 小红书搜索 ${CONFIG.shop}`,W/2,1630);
+  return c;
+}
+function openModal(url,name){document.getElementById('modalImg').src=url;const a=document.getElementById('dlLink');a.href=url;a.download=name;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+async function saveAvatar(){toast('正在生成…');const c=await drawAvatar(1080,CUR);openModal(c.toDataURL('image/png'),`${CUR.type}-avatar.png`)}
+async function savePoster(){toast('正在生成海报…');const c=await makePoster(CUR);openModal(c.toDataURL('image/png'),`${CUR.type}-poster.png`)}
+
+/* =====================================================
+   ⑨ 初始化
+   ===================================================== */
+(function init(){
+  load();
+  document.querySelectorAll('.brand').forEach(e=>e.textContent=CONFIG.brand);
+  document.querySelectorAll('.shop').forEach(e=>e.textContent=CONFIG.shop);
+  document.getElementById('featureGrid').innerHTML=FEATURES.map(f=>`<div class="feature"><i>${f[0]}</i><b>${f[1]}</b><p>${f[2]}</p></div>`).join('');
+  document.getElementById('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')verifyCode()});
+  initChips();updateHomeCta();
+})();
+</script>
+</body>
+</html>
